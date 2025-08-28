@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>CalcQuest - Gamified Calculus Learning</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <h1><i class="fas fa-calculator"></i> CalcQuest</h1>
+            <p>Master Calculus Through Gaming!</p>
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Enter your username" required>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                <button type="submit"><i class="fas fa-play"></i> Start Learning</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Game Screen -->
+    <div id="gameScreen" class="screen">
+        <!-- Header with user info -->
+        <header class="game-header">
+            <div class="user-info">
+                <h2 id="playerName">Player</h2>
+                <div class="stats">
+                    <span class="score"><i class="fas fa-star"></i> <span id="totalScore">0</span></span>
+                    <span class="level"><i class="fas fa-trophy"></i> Level <span id="currentLevel">1</span></span>
+                </div>
+            </div>
+            <div class="badges" id="badgeContainer">
+                <!-- Badges will be populated here -->
+            </div>
+        </header>
+
+        <!-- Level Selection -->
+        <div id="levelSelection" class="content-section active">
+            <h2>Choose Your Calculus Adventure</h2>
+            <div class="level-grid">
+                <div class="level-card" data-level="1">
+                    <div class="level-icon"><i class="fas fa-infinity"></i></div>
+                    <h3>Level 1</h3>
+                    <p>Introduction to Limits</p>
+                    <div class="level-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="0"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-card" data-level="2">
+                    <div class="level-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Level 2</h3>
+                    <p>Basic Derivatives</p>
+                    <div class="level-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="0"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-card" data-level="3">
+                    <div class="level-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Level 3</h3>
+                    <p>Derivative Rules</p>
+                    <div class="level-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="0"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-card" data-level="4">
+                    <div class="level-icon"><i class="fas fa-integral"></i></div>
+                    <h3>Level 4</h3>
+                    <p>Basic Integrals</p>
+                    <div class="level-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="0"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="level-card" data-level="5">
+                    <div class="level-icon"><i class="fas fa-magic"></i></div>
+                    <h3>Level 5</h3>
+                    <p>Integration Techniques</p>
+                    <div class="level-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" data-progress="0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="content-section">
+            <div class="quiz-header">
+                <button id="backToLevels" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Levels</button>
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timeLeft">60</span>s
+                </div>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="question-counter">
+                    Question <span id="questionNumber">1</span> of <span id="totalQuestions">5</span>
+                </div>
+                
+                <div class="question-card">
+                    <h3 id="questionText">Loading question...</h3>
+                    <div class="options" id="optionsContainer">
+                        <!-- Options will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="quiz-controls">
+                    <button id="submitAnswer" class="submit-btn" disabled>Submit Answer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div id="feedbackSection" class="content-section">
+            <div class="feedback-card">
+                <div id="feedbackIcon" class="feedback-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3 id="feedbackTitle">Great Job!</h3>
+                <p id="feedbackText">Loading feedback...</p>
+                <div class="points-earned">
+                    <i class="fas fa-star"></i>
+                    <span id="pointsEarned">+10</span> points
+                </div>
+                <button id="nextQuestion" class="next-btn">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Level Complete Section -->
+        <div id="levelCompleteSection" class="content-section">
+            <div class="complete-card">
+                <div class="celebration">
+                    <i class="fas fa-trophy"></i>
+                    <h2>Level Complete!</h2>
+                </div>
+                <div class="level-stats">
+                    <div class="stat">
+                        <span class="stat-label">Score:</span>
+                        <span id="levelScore" class="stat-value">0/50</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Accuracy:</span>
+                        <span id="levelAccuracy" class="stat-value">0%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time:</span>
+                        <span id="levelTime" class="stat-value">0s</span>
+                    </div>
+                </div>
+                <div id="newBadges" class="new-badges">
+                    <!-- New badges will appear here -->
+                </div>
+                <div class="complete-actions">
+                    <button id="retryLevel" class="retry-btn">Retry Level</button>
+                    <button id="nextLevel" class="next-level-btn">Next Level</button>
+                    <button id="backToMenu" class="menu-btn">Back to Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Form -->
+        <div id="feedbackForm" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>Share Your Feedback</h3>
+                <form id="userFeedbackForm">
+                    <textarea id="feedbackMessage" placeholder="Tell us how we can improve CalcQuest!" rows="4" required></textarea>
+                    <button type="submit">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="game-footer">
+            <button id="openFeedback" class="feedback-btn">
+                <i class="fas fa-comment"></i> Give Feedback
+            </button>
+        </footer>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>
